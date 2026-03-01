@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMS珈琲店 曲目リスト</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+        }
+        body {
+            background: #faf3e8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: #fffefc;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 24px 20px 32px 20px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-weight: 500;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: #4e3e2e;
+            border-left: 6px solid #b89a7a;
+            padding-left: 18px;
+        }
+        .subtitle {
+            margin: 0 0 24px 0;
+            color: #7e6b58;
+            font-size: 0.95rem;
+            padding-left: 24px;
+            font-style: italic;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid #e6d9cc;
+            background: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 900px;
+        }
+        th {
+            background-color: #dac9b8;
+            color: #2f2a24;
+            font-weight: 600;
+            padding: 14px 8px;
+            white-space: nowrap;
+            border-bottom: 2px solid #b2967c;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px dashed #e0d3c5;
+            vertical-align: top;
+            color: #3a322a;
+        }
+        .note-row td {
+            padding: 6px 12px 10px 12px;
+            background-color: #fbf6f0;
+            border-bottom: 1px solid #e6d9cc;
+            color: #7b6b5c;
+            font-size: 0.9rem;
+        }
+        .note-empty {
+            padding: 4px 12px !important;
+            background-color: #ffffff;
+            color: #ccc;
+        }
+        .genre {
+            font-weight: 500;
+            color: #5d4b36;
+        }
+        .title {
+            font-weight: 500;
+            color: #2c241e;
+        }
+        .artist {
+            color: #5f5346;
+        }
+        .index {
+            font-weight: 400;
+            color: #a28d78;
+            width: 45px;
+            text-align: center;
+        }
+        .link-cell {
+            text-align: center;
+            white-space: nowrap;
+        }
+        .link-cell a {
+            display: inline-block;
+            background: #e6d9cc;
+            color: #4e3e2e;
+            text-decoration: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            border: 1px solid #b89a7a;
+        }
+        .link-cell a:hover {
+            background: #b89a7a;
+            color: white;
+        }
+        .bga-badge {
+            display: inline-block;
+            background: #dbbd9d;
+            color: #3d2e1f;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+        }
+        tbody tr.main-row:nth-child(4n+1) td {
+            background-color: #fefcf9;
+        }
+        tbody tr.main-row:nth-child(4n+3) td {
+            background-color: #fefcf9;
+        }
+        @media (max-width: 700px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.7rem; }
+            td { padding: 10px 4px; }
+            .link-cell a {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
+        }
+        .note-empty span {
+            opacity: 0.3;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>☕ BMS珈琲店へようこそ</h1>
+    <div class="subtitle">〜 独立リンク付き全16曲 〜</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>风格</th>
+                <th>曲名</th>
+                <th>作者 / クレジット</th>
+                <th>リンク</th>
+            </tr>
+            </thead>
+            <tbody id="tableBody">
+            <!-- JavaScript で動的に生成 -->
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 18px; text-align: right; color: #b89a7a; font-size: 0.85rem; padding-right: 8px;">BMS珈琲店 公式イベント</div>
+</div>
+
+<script>
+    (function() {
+        const songs = [
+            { genre: "G-ROCK", title: "しいたけエキス", artist: "kotomi x Y.W feat.ずんだもん", note: "", link: "https://venue.bmssearch.net/bms_coffee/1" },
+            { genre: "J-POP", title: "裏返ってよ、クレープ", artist: "momo★yama", note: "", link: "https://venue.bmssearch.net/bms_coffee/2" },
+            { genre: "GOURMET BATTLE", title: "私たちのからあげ戦争", artist: "MiKaDo feat. 小春六花&夏色花梨", note: "BGA:LLRK", link: "https://venue.bmssearch.net/bms_coffee/3" },
+            { genre: "Future Core", title: "Orange Juice", artist: "ビタミンc", note: "", link: "https://venue.bmssearch.net/bms_coffee/4" },
+            { genre: "NUSTYLE GABBA", title: "妖魔の晩餐", artist: "Tiv", note: "BGI:よまお", link: "https://venue.bmssearch.net/bms_coffee/5" },
+            { genre: "BreakCore", title: "RaMen BrEaK", artist: "Tiv", note: "BGI:焦げポテト²", link: "https://venue.bmssearch.net/bms_coffee/6" },
+            { genre: "HARDCORE GABBA", title: "BUNNY↑↑CHARGE", artist: "Tiv", note: "BGI:らぁす", link: "https://venue.bmssearch.net/bms_coffee/7" },
+            { genre: "Fusion Jazz", title: "caramel \"vortex\" macchiato", artist: "RNY", note: "", link: "https://venue.bmssearch.net/bms_coffee/8" },
+            { genre: "Tritave Speedcore", title: "あわてんぼうのベーコンエッグ", artist: "文沢そらこ", note: "", link: "https://venue.bmssearch.net/bms_coffee/9" },
+            { genre: "Non-octaval Temperament Pop / 16ed27/7", title: "ちるどクランベリートースト", artist: "Fleurot doux a.k.a. 文沢そらこ", note: "", link: "https://venue.bmssearch.net/bms_coffee/10" },
+            { genre: "Arabian Electro Swing", title: "Sandalgonacoffee", artist: "Roise", note: "", link: "https://venue.bmssearch.net/bms_coffee/11" },
+            { genre: "オクターブがずれてる音楽", title: "ねぼすけこーひー", artist: "文沢そらこ", note: "", link: "https://venue.bmssearch.net/bms_coffee/12" },
+            { genre: "Chill BGM", title: "Scones and Tea", artist: "富川の路地裏にはキッサテンがある", note: "", link: "https://venue.bmssearch.net/bms_coffee/13" },
+            { genre: "Beverage Fusion", title: "MILK × TEA", artist: "ST_Eollin", note: "", link: "https://venue.bmssearch.net/bms_coffee/14" },
+            { genre: "techno", title: "mk black coffee", artist: "M-kani", note: "", link: "https://venue.bmssearch.net/bms_coffee/15" },
+            { genre: "MAGIC", title: "Universal Garlic Bread", artist: "ついたち", note: "", link: "https://venue.bmssearch.net/bms_coffee/16" }
+        ];
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        songs.forEach((song, index) => {
+            // 主行
+            const mainRow = document.createElement('tr');
+            mainRow.className = 'main-row';
+
+            // 序号
+            const numCell = document.createElement('td');
+            numCell.className = 'index';
+            numCell.textContent = index + 1;
+            mainRow.appendChild(numCell);
+
+            // 风格
+            const genreCell = document.createElement('td');
+            genreCell.className = 'genre';
+            genreCell.textContent = song.genre;
+            mainRow.appendChild(genreCell);
+
+            // 曲名（纯文本）
+            const titleCell = document.createElement('td');
+            titleCell.className = 'title';
+            titleCell.textContent = song.title;
+            mainRow.appendChild(titleCell);
+
+            // 作者
+            const artistCell = document.createElement('td');
+            artistCell.className = 'artist';
+            artistCell.textContent = song.artist;
+            mainRow.appendChild(artistCell);
+
+            // 链接列（独立按钮）
+            const linkCell = document.createElement('td');
+            linkCell.className = 'link-cell';
+            const link = document.createElement('a');
+            link.href = song.link;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.innerHTML = '🔗 開く';
+            linkCell.appendChild(link);
+            mainRow.appendChild(linkCell);
+
+            tbody.appendChild(mainRow);
+
+            // 备注行
+            const noteRow = document.createElement('tr');
+            noteRow.className = 'note-row';
+
+            const noteCell = document.createElement('td');
+            noteCell.colSpan = 5; // 5列合并
+
+            if (song.note && song.note.trim() !== '') {
+                noteCell.innerHTML = `<span class="bga-badge">📌</span> ${song.note}`;
+                noteRow.appendChild(noteCell);
+            } else {
+                noteCell.className = 'note-empty';
+                noteCell.innerHTML = '<span style="opacity:0.3;">⸻</span>';
+                noteRow.appendChild(noteCell);
+            }
+
+            tbody.appendChild(noteRow);
+        });
+    })();
+</script>
+</body>
+</html>
